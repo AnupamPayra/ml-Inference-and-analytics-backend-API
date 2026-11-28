@@ -9,22 +9,17 @@ class StatusOptions(str, Enum):
     ERROR = "error"
 
 class PredictionFeature(SQLModel): # It is the pydantic validation for Prediction feature
-    pass # I am not intialize yet, wait for model creation, after model creation then I will create feild for it. bcz at that I have a clear idea what kind of feild is required ?
+    area: int
+    bedrooms: int # I am not intialize yet, wait for model creation, after model creation then I will create feild for it. bcz at that I have a clear idea what kind of feild is required ?
 
 class PredictionLogValidation(SQLModel):
-    model_id: int
     features: PredictionFeature
-    predicted_output: str
-    status: StatusOptions
-    latency: float
 
 class PredictionLogResponse(SQLModel):
     log_id: int 
     model_id: int
     features: PredictionFeature
     predicted_output: str
-    status: StatusOptions
-    latency: float
     predicted_at: datetime
 
 
@@ -59,6 +54,6 @@ class ModelUpdateValidation(SQLModel): #represents a trained model version / exp
     model_name: str| None = None
     Version: str | None = None
     used_algorithm: str | None = None
-    evaluation_metrics: dict | None = None
+    evaluation_metrics: dict[str, float] | None = None
     active_flag: bool | None = None# Is this version currently serving ?
 

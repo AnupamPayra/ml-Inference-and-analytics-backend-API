@@ -5,4 +5,5 @@ __pycache__/
 *.db
 .env
 .vscode/
+.pytest_cache/
 PROJECT_SPEC.txt

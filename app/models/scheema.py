@@ -23,8 +23,6 @@ class PredictionLog(SQLModel, table=True):
     model_id: int = Field(foreign_key="modelrun.model_id")
     features: PredictionFeature = Field(sa_column=Column(JSON))
     predicted_output: str
-    status: StatusOptions = Field(default=StatusOptions.SUCCESS)
-    latency: float
     predicted_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     model: "ModelRun" = Relationship(back_populates="prediction_logs")
 
